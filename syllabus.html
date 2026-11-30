@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A proposed upper-level undergraduate syllabus for Applied Machine Learning Systems, designed by Fabricio Gutierrez Juarez.">
+  <title>Applied Machine Learning Systems | Syllabus</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="portfolio.js" defer></script>
+</head>
+<body id="top" class="syllabus-page">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <div class="site-identity"><a class="brand" href="index.html">Fabricio Gutierrez Juarez</a><p>Teaching portfolio</p></div>
+      <nav aria-label="Main navigation">
+        <a href="index.html">About</a>
+        <a href="philosophy.html">Teaching philosophy</a>
+        <a href="syllabus.html" aria-current="page">Syllabus</a>
+        <a href="lesson.html">Sample lesson</a>
+        <a href="demonstration.html">Teaching demo</a>
+        <a href="inventories.html">Inventories</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <header class="wrap document-header">
+      <p class="document-meta">Proposed course syllabus</p>
+      <h1>Applied Machine Learning Systems</h1>
+      <p class="page-intro">Your model predicts the exact number of bike rentals every hour for a week. Before I’d use that forecast, I’d check which numbers were already available when it ran. We’ll do that check ourselves.</p>
+      <div class="document-actions">
+        <a href="#schedule">View weekly schedule</a>
+        <button class="text-button" type="button" data-print hidden>Print syllabus</button>
+      </div>
+    </header>
+
+    <div class="wrap page-layout">
+      <nav class="section-nav" aria-label="Syllabus sections">
+        <strong>On this page</strong>
+        <a href="#overview">Course information</a>
+        <a href="#description">Course description</a>
+        <a href="#class-meetings">Class meetings</a>
+        <a href="#materials">Materials and tools</a>
+        <a href="#outcomes">Learning outcomes</a>
+        <a href="#topics">Course topics</a>
+        <a href="#assessment">Assignments and grading</a>
+        <a href="#schedule">Weekly schedule</a>
+        <a href="#policies">How we’ll work</a>
+      </nav>
+
+      <div class="content">
+        <section id="overview">
+          <h2>Course information</h2>
+          <dl class="course-facts">
+            <div><dt>Instructor</dt><dd>Fabricio Gutierrez Juarez</dd></div>
+            <div><dt>Level</dt><dd>Upper-level undergraduate computer science</dd></div>
+            <div><dt>Format</dt><dd>In person, 15 weeks</dd></div>
+            <div><dt>Meeting pattern</dt><dd>Two 75-minute classes per week</dd></div>
+            <div><dt>Proposed credits</dt><dd>3 credit hours</dd></div>
+            <div><dt>Prerequisites</dt><dd>Programming in Python and introductory statistics</dd></div>
+          </dl>
+          <p><strong>Contact and office hours.</strong> I’ll post these when we have a schedule. If a result surprises you, bring it and tell me what you expected.</p>
+        </section>
+
+        <section id="description">
+          <h2>Course description</h2>
+          <p>We’ll build a supervised learning system and practice deciding when it’s ready to use. Early on, we’ll make a simple forecast using last hour’s count. Later, we’ll see what happens if that number arrives late or the people using the system differ from the people in the training data. By the end, you’ll be able to tell a teammate when you’d use the model and show them the numbers behind your decision.</p>
+        </section>
+
+        <section id="class-meetings">
+          <h2>What class looks like</h2>
+          <p>Most days, we’ll start with a quick Kahoot on last week’s material. I’ll put up the agenda and give you a quick look at the lesson, including where you might run into the topic outside class. Jot down a question, then we’ll work through an example.</p>
+          <p>About halfway through, I’ll give you a problem to try on your own. Compare your answer with a partner, then vote with the class. If we disagree, we’ll talk through why before I continue. I’ll recap the main ideas at the end and ask you to apply one of them in a short exit ticket. <a href="lesson.html#plan">View the 75-minute class plan</a></p>
+        </section>
+
+        <section id="materials">
+          <h2>Materials and tools</h2>
+          <p>We’ll use Python, pandas, scikit-learn, and Git. You can work on your own machine or use a course notebook. The labs run on a standard CPU. These are the references we’ll have open as we work.</p>
+          <ul>
+            <li><a href="https://scikit-learn.org/stable/common_pitfalls.html">scikit-learn guide to common pitfalls</a></li>
+            <li><a href="https://scikit-learn.org/stable/modules/model_evaluation.html">scikit-learn guide to metrics and scoring</a></li>
+            <li><a href="https://scikit-learn.org/stable/auto_examples/applications/plot_time_series_lagged_features.html">scikit-learn example on lagged features for forecasting</a></li>
+            <li><a href="https://archive.ics.uci.edu/dataset/275/bike%2Bsharing%2Bdataset">UCI Bike Sharing dataset and data dictionary</a></li>
+          </ul>
+        </section>
+
+        <section id="outcomes">
+          <h2>Learning outcomes</h2>
+          <ol>
+            <li>Say what you’ll predict, when you’ll need the answer, and which mistakes matter most.</li>
+            <li>Build a baseline and a pipeline someone else can run to prepare data, train a model, and make predictions.</li>
+            <li>Set up a test that matches how the model will be used and check it for data leakage.</li>
+            <li>Find where errors cluster, explain how certain you are, and test a fix by changing one thing at a time.</li>
+            <li>Set an alert threshold and explain when you’d switch to a fallback if conditions change.</li>
+          </ol>
+        </section>
+
+        <section id="topics">
+          <h2>Course topics</h2>
+          <ul>
+            <li><strong>Weeks 1–5.</strong> Check where the data came from, build a simple forecast, and choose how to score it.</li>
+            <li><strong>Weeks 6–10.</strong> Look at who gets the worst predictions and see whether a classmate can reproduce your results.</li>
+            <li><strong>Weeks 11–15.</strong> Find out what breaks when conditions change and decide what your system should do next.</li>
+          </ul>
+        </section>
+
+        <section id="assessment">
+          <h2>Assignments and grading</h2>
+          <p>For a lab, show me what you changed and what you saw when you ran it. For the capstone, show me the test that convinced you to make your recommendation.</p>
+          <div class="table-wrap">
+            <table class="grade-table">
+              <thead><tr><th scope="col">Coursework</th><th scope="col">Weight</th><th scope="col">What you submit</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Investigation labs</th><td>30%</td><td>Six labs at 5% each. Turn in an experiment I can run and a short note on what you found.</td></tr>
+                <tr><th scope="row">Model failure memo</th><td>15%</td><td>Show what went wrong in an evaluation, how much the result changed after one fix, and what you’d check next.</td></tr>
+                <tr><th scope="row">Capstone checkpoints</th><td>20%</td><td>Problem and data proposal (5%), validation review (7%), and stress test and monitoring plan (8%).</td></tr>
+                <tr><th scope="row">Capstone report and demo</th><td>25%</td><td>Share code we can rerun and show why you’d release the model, limit its use, or stick with the baseline.</td></tr>
+                <tr><th scope="row">Individual defense</th><td>10%</td><td>Walk me through one experiment. I’ll change a condition and ask what you’d do.</td></tr>
+              </tbody>
+              <tfoot><tr><th scope="row">Total</th><td colspan="2">100%</td></tr></tfoot>
+            </table>
+          </div>
+          <div class="callout">
+            <h3>Capstone</h3>
+            <p>Pick a decision you’d actually like to help someone make. Find public or simulated data. Say who needs the prediction, which inputs they’ll have in time, and what a bad answer would cost them. Set aside a final test set before you tune anything. Compare a baseline and at least one model on the same validation data, then run the final test once you’ve made your choices.</p>
+            <p>Leave your code in a repository with setup instructions, the data source and version, and a command to train and test the model. Include checks for what goes into the model at prediction time. Show the errors and sample sizes for at least two groups or time periods. Then try something that could happen in practice, like an input arriving late. Based on what you see, would you release the model, limit its use, or use the baseline?</p>
+            <p><strong>Capstone rubric out of 100 points.</strong> Problem definition and baseline (15), reproducible pipeline and input checks (25), evaluation design and interpretation (25), stress test and fallback decision (25), and communication (10).</p>
+            <p><strong>Defense rubric out of 100 points.</strong> Explain and reproduce the reasoning behind an experiment (40), interpret the new scenario using evidence (40), and state limits and a next test (20).</p>
+          </div>
+        </section>
+
+        <section id="schedule">
+          <h2>Weekly schedule</h2>
+          <p>Do the prep before our first meeting each week. Written work and code are due by 11:59 p.m. on the last day of the week listed below. We’ll do the final demos and defenses in Week 15.</p>
+          <div class="table-wrap" role="region" aria-label="Scrollable 15-week schedule" tabindex="0">
+            <table class="schedule">
+              <thead><tr><th scope="col">Week</th><th scope="col">Topic and preparation</th><th scope="col">Work due</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">1</th><td>Start with a case I give you. Figure out who needs a prediction, what they’ll do with it, and when they need it.</td><td>Environment and skill check, ungraded</td></tr>
+                <tr><th scope="row">2</th><td>Open the UCI data dictionary. What would you predict if all you had was last hour’s count?</td><td>Lab 1. Build a baseline and document assumptions</td></tr>
+                <tr><th scope="row">3</th><td>Read the scikit-learn pitfalls guide. Use the <a href="lesson.html#activity">bike-demand exercise</a> to find out why a test score looks so good.</td><td>Lab 2. Audit features at prediction time</td></tr>
+                <tr><th scope="row">4</th><td>Read about consistent preprocessing. Sketch where you’ll fit a scaler so the test data stays out of training.</td><td>Lab 3. Fit transformations inside the training pipeline</td></tr>
+                <tr><th scope="row">5</th><td>Use the scoring guide to compare two metrics. Think about what a false alarm costs and what happens when the model misses an event.</td><td>Lab 4. Select a threshold on validation data</td></tr>
+                <tr><th scope="row">6</th><td>Sketch how you’d test a model that will be used next month or by a new group of users.</td><td>Capstone problem and data proposal</td></tr>
+                <tr><th scope="row">7</th><td>I’ll give you a flawed evaluation. Reproduce its score and see what happens when you fix one problem.</td><td>Model failure memo</td></tr>
+                <tr><th scope="row">8</th><td>Find a group or time period with much bigger errors than the average. Check how many examples you’re basing that on.</td><td>Lab 5. Report a failure hidden by an aggregate score</td></tr>
+                <tr><th scope="row">9</th><td>Pick one change to a feature or model. Tell a partner what you’d keep fixed so you can tell if the change helped.</td><td>Bring an experiment plan for peer feedback</td></tr>
+                <tr><th scope="row">10</th><td>Trade repositories. Try to get the same numbers your classmate did, using their instructions. Tell them where you got stuck.</td><td>Capstone validation review</td></tr>
+                <tr><th scope="row">11</th><td>Try feeding your prediction job a missing value or a number outside the expected range. Decide what it should do.</td><td>Lab 6. Add input checks and test a fallback</td></tr>
+                <tr><th scope="row">12</th><td>The outcomes arrive a week late. Decide what you can check today and what has to wait.</td><td>Bring a monitoring signal and an action threshold</td></tr>
+                <tr><th scope="row">13</th><td>Change something your model relies on. See when you’d want to limit its use or go back to the baseline.</td><td>Capstone stress test and monitoring plan</td></tr>
+                <tr><th scope="row">14</th><td>Freeze your choices, score the untouched test set, and bring your recommendation for someone else to read.</td><td>Peer review of draft recommendation</td></tr>
+                <tr><th scope="row">15</th><td>Show us what you found. I’ll change something about the situation and ask how that affects your recommendation.</td><td>Capstone report and demo, plus individual defense</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="policies">
+          <h2>How we’ll work</h2>
+          <h3>Taking part and catching up</h3>
+          <p>Take turns at the keyboard. Give your partner a chance to say what they think will happen before you hit Run. You can also join in by writing an answer, voting, or asking a question. If you miss class, try the activity with the lesson notes and tell me where you need a hand.</p>
+          <h3>Deadlines and revision</h3>
+          <p>Labs and capstone checkpoints have a 48-hour grace period. Let me know if you need longer or need to move a demo or defense. At each checkpoint, I’ll give you one thing to try before the next one.</p>
+          <h3>Working with classmates and AI</h3>
+          <p>Talk through ideas with classmates and give them credit for their help. You can use AI to draft or debug code for labs and the capstone. Tell me what you used it for and show one check you ran. Bring your code, results, and notes to the individual defense and walk me through your reasoning.</p>
+          <h3>Getting help</h3>
+          <p>If a lab gets stuck, show me the smallest example you can get to fail. If a tool or activity gets in the way of joining in, tell me. We can try another setup or find a way for you to take part in writing.</p>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap"><a href="#top">Back to top</a></div>
+  </footer>
+</body>
+</html>

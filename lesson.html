@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A 75-minute active-learning lesson on data leakage in a bike-demand forecast from Fabricio Gutierrez Juarez's teaching portfolio.">
+  <title>Data Leakage in Bike-Demand Forecasting | Sample Lesson</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="portfolio.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <div class="site-identity"><a class="brand" href="index.html">Fabricio Gutierrez Juarez</a><p>Teaching portfolio</p></div>
+      <nav aria-label="Main navigation">
+        <a href="index.html">About</a>
+        <a href="philosophy.html">Teaching philosophy</a>
+        <a href="syllabus.html">Syllabus</a>
+        <a href="lesson.html" aria-current="page">Sample lesson</a>
+        <a href="demonstration.html">Teaching demo</a>
+        <a href="inventories.html">Inventories</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <header class="wrap document-header">
+      <p class="document-meta">Applied Machine Learning Systems · Week 3 · 75 minutes</p>
+      <h1>Data leakage in bike-demand forecasting</h1>
+      <p class="page-intro">The test error reads 0.00. You’re about to show that number to the team that gets bikes ready for the rush. First, check what went into the forecast.</p>
+      <div class="document-actions">
+        <a href="#activity">Open classroom exercise</a>
+        <a href="syllabus.html#schedule">See the course schedule</a>
+      </div>
+    </header>
+
+    <div class="wrap page-layout lesson-layout">
+      <nav class="section-nav" aria-label="Lesson sections">
+        <strong>On this page</strong>
+        <a href="#goals">Learning goals</a>
+        <a href="#plan">Class plan</a>
+        <a href="#activity">Classroom exercise</a>
+        <a href="#evidence">What I’ll check</a>
+      </nav>
+
+      <div class="content">
+        <section id="goals">
+          <h2>Learning goals</h2>
+          <ul>
+            <li>Tell which inputs are available when you have to make the forecast.</li>
+            <li>Remove the inputs that leak the answer. Keep the same model and evaluation hours so you can see what those inputs changed.</li>
+            <li>Compare the corrected forecast with a simple baseline and explain what you’d want to test next.</li>
+          </ul>
+          <p><strong>Before class.</strong> I’ll bring a quick Kahoot on what we covered in Week 2 and a copy of the feature table to mark up. For the lab, set up Python with NumPy, pandas, and scikit-learn.</p>
+        </section>
+
+        <section id="plan">
+          <h2 id="class-plan-heading">Class plan</h2>
+          <p>Here’s how I’d use the 75 minutes in a typical class.</p>
+          <p class="plan-scroll-hint">Scroll sideways to see the full class plan.</p>
+          <div class="table-wrap plan-table-wrap" role="region" aria-label="Class plan table" tabindex="0">
+            <table class="plan-table" aria-labelledby="class-plan-heading">
+              <thead>
+                <tr>
+                  <th scope="col">Plan component</th>
+                  <th scope="col" id="plan-opening">Bookend</th>
+                  <th scope="col" id="plan-preview">Overlay</th>
+                  <th scope="col" id="plan-quick-write">Interleave</th>
+                  <th scope="col" id="plan-lecture">Overlay</th>
+                  <th scope="col" id="plan-vote">Interleave</th>
+                  <th scope="col" id="plan-follow-up">Overlay</th>
+                  <th scope="col" id="plan-closing">Bookend</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="plan-time">
+                  <th scope="row" id="plan-time">Time allotted</th>
+                  <td headers="plan-opening plan-time">8 min</td>
+                  <td headers="plan-preview plan-time">7 min</td>
+                  <td headers="plan-quick-write plan-time">5 min</td>
+                  <td headers="plan-lecture plan-time">15 min</td>
+                  <td headers="plan-vote plan-time">12 min</td>
+                  <td headers="plan-follow-up plan-time">20 min</td>
+                  <td headers="plan-closing plan-time">8 min</td>
+                </tr>
+              </tbody>
+              <tbody>
+                <tr>
+                  <th scope="rowgroup" rowspan="2" id="plan-students">Student activity</th>
+                  <td rowspan="2" headers="plan-opening plan-students"><strong>CAT 31<br>Background Knowledge Probe</strong> Play a quick Kahoot on last week’s material.</td>
+                  <td class="plan-presentation" headers="plan-preview plan-students"><strong>Agenda and preview</strong> Look over the agenda while I give a quick overview of the lesson.</td>
+                  <td rowspan="2" headers="plan-quick-write plan-students"><strong>CAT 10<br>Quick Write</strong> Jot down a question or first thought.</td>
+                  <td class="plan-presentation" headers="plan-lecture plan-students"><strong>First part of the lesson</strong> Work through an example with me.</td>
+                  <td rowspan="2" headers="plan-vote plan-students"><strong>CAT 37<br>Think-Pair-Share</strong> Try an answer on your own, compare with a partner, then vote with the class.</td>
+                  <td class="plan-presentation" headers="plan-follow-up plan-students"><strong>Second part of the lesson</strong> We’ll pick up the lesson with something that came up in the vote.</td>
+                  <td rowspan="2" headers="plan-closing plan-students"><strong>CAT 20<br>Lecture Wrapper</strong> Write three things you’d like to remember. Compare them with my recap, then do the exit ticket.</td>
+                </tr>
+                <tr>
+                  <td headers="plan-preview plan-students"><strong>CAT 16<br>Guided Notes</strong> Write down one place you might use today’s idea.</td>
+                  <td headers="plan-lecture plan-students"><strong>CAT 16<br>Guided Notes</strong> Fill in the key points during the explanation.</td>
+                  <td headers="plan-follow-up plan-students"><strong>CAT 16<br>Guided Notes</strong> Fill in the rest of the example as we go.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="activity">
+          <h2>Classroom exercise</h2>
+          <p>It’s 8 a.m. and you have to predict how many bikes will be rented between 8 and 9. You already have the rental count from 7 to 8. Use that same setup for each hour in the lab. The script works with eight weeks of simulated data based on the fields in the UCI Bike Sharing dataset.</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th scope="col">Field</th><th scope="col">What it records</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Hour and weekend</th><td>Calendar information for the hour being forecast.</td></tr>
+                <tr><th scope="row">Previous count</th><td>Total rentals recorded during the previous hour.</td></tr>
+                <tr><th scope="row">Casual and registered</th><td>Rentals by each rider group during the hour being forecast.</td></tr>
+                <tr><th scope="row">Count</th><td>Total rentals during the hour being forecast. This is the target.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <form class="feature-check" data-feature-check hidden>
+            <fieldset aria-describedby="feature-check-hint">
+              <legend>Which inputs could you use at 8 a.m.?</legend>
+              <p id="feature-check-hint">Select every value you’d have before making the forecast.</p>
+              <label><input type="checkbox" name="available" value="calendar"> The hour and whether it’s a weekend</label>
+              <label><input type="checkbox" name="available" value="last-hour"> Total rentals from 7 to 8 a.m.</label>
+              <label><input type="checkbox" name="available" value="next-by-type"> Casual and registered rentals from 8 to 9 a.m.</label>
+              <label><input type="checkbox" name="available" value="next-total"> Total rentals from 8 to 9 a.m.</label>
+            </fieldset>
+            <button type="submit">Check my answer</button>
+            <p class="feature-feedback" role="status"></p>
+          </form>
+          <ol>
+            <li>Mark when each number would arrive. Circle the one you’re trying to predict.</li>
+            <li>Run the script below. It trains on the first seven weeks and makes one-hour-ahead predictions through the last week as the counts come in.</li>
+            <li>Write down the mean absolute error for the previous-hour baseline, the model with all the inputs, and the corrected model. What stayed the same when the inputs changed?</li>
+            <li>Now imagine the counts arrive an hour late. Change the lag and run the script again. Which of the two usable forecasts would you pick?</li>
+          </ol>
+          <p><a href="assets/bike-forecast-lab.py">Open the included Python script</a></p>
+          <p>Open a terminal in this page’s folder. Use the first line to install the libraries if you need them. The second line runs the lab.</p>
+          <pre class="code-sample" aria-label="Commands to set up and run the exercise"><code>python -m pip install numpy pandas scikit-learn
+python assets/bike-forecast-lab.py</code></pre>
+          <details>
+            <summary>Review the diagnosis</summary>
+            <p>Add the <code>casual</code> and <code>registered</code> totals and you get the answer. At 8 a.m., both totals are for the hour that’s about to start. The time split keeps the test week in the future, and those two columns still give away the answer inside each test row. Drop them and use the same test hours to see how the forecast does.</p>
+            <p>If counts arrive an hour late, use the count from two hours ago in both the baseline and the corrected model. Keep the split fixed. We’ve tested one simulated week. What other week would you want to see before using this forecast?</p>
+          </details>
+          <p class="callout">Compare the simulated fields with the definitions of <code>casual</code>, <code>registered</code>, and <code>cnt</code> in the <a href="https://archive.ics.uci.edu/dataset/275/bike%2Bsharing%2Bdataset">UCI Bike Sharing data dictionary</a>.</p>
+        </section>
+
+        <section id="evidence">
+          <h2>What I’ll check</h2>
+          <h3>During practice</h3>
+          <p>I’ll use the Kahoot to see which part of last week’s work we need to go over. If the class vote is split, I’ll ask someone from each side to walk us through when they think an input becomes available. In the notes, I’ll look for a comparison on the same test hours and an explanation of what changed.</p>
+          <h3>Lecture Wrapper and exit ticket</h3>
+          <p>Write three ideas you want to remember and compare them with my recap. Then try this. Someone suggests using the measured average temperature from 8 to 9 a.m. in the 8 a.m. forecast. What temperature information could you use at 8 a.m., and how would you test it?</p>
+          <h3>Next class</h3>
+          <p>If the exit tickets mix up measured and forecast temperatures, I’ll put both timestamps on the board next class. If students changed the test rows as well as the inputs, we’ll rerun the comparison with the same rows before we get into preprocessing.</p>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap"><a href="#top">Back to top</a></div>
+  </footer>
+</body>
+</html>
