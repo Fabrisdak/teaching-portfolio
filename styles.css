@@ -97,6 +97,17 @@ a:hover, .text-button:hover { text-decoration-thickness: .12em; }
 .page-intro { max-width: 70ch; }
 .document-actions { display: flex; flex-wrap: wrap; gap: .3rem 1.2rem; margin-top: .7rem; font-size: .94rem; }
 .document-actions:has(> :only-child[hidden]) { display: none; }
+
+.technique-list { max-width: 54rem; margin: 1.25rem 0 1.6rem; padding: 0; list-style: none; }
+.technique-list li {
+  display: grid;
+  grid-template-columns: minmax(0, 13rem) minmax(0, 1fr);
+  gap: .45rem 1.4rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.technique-list h2 { padding-top: .19rem; font: 650 1rem/1.4 var(--mono); letter-spacing: 0; }
+
 .page-layout {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 12.5rem;
@@ -202,6 +213,7 @@ details p { margin-top: .5rem; }
 }
 
 @media (max-width: 39rem) {
+  .technique-list li { grid-template-columns: minmax(0, 1fr); }
   .home-course, .inventory-results, .inventory-results > .inventory-theories { grid-template-columns: minmax(0, 1fr); }
   .inventory-results > section + section { padding: 1rem 0 0; border: 0; border-top: 1px solid var(--line); }
 }
@@ -252,6 +264,7 @@ details p { margin-top: .5rem; }
   .schedule, .schedule th:nth-child(2) { min-width: 0; }
   th, td { padding: .25rem .36rem; }
   tr, .callout { break-inside: avoid; }
+  .technique-list li { break-inside: avoid; }
   .plan-scroll-hint { display: none; }
   .plan-table-wrap { break-inside: avoid; }
   .plan-table { min-width: 0; font-size: 8.5pt; overflow-wrap: anywhere; }
