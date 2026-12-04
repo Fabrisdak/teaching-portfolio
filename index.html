@@ -5,13 +5,24 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Fabricio Gutierrez Juarez's teaching portfolio, featuring a proposed Applied Machine Learning Systems syllabus and a hands-on lesson on data leakage.">
   <title>Fabricio Gutierrez Juarez | Teaching Portfolio</title>
+  <script src="theme.js"></script>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="wrap header-inner">
-      <div class="site-identity"><a class="brand" href="index.html">Fabricio Gutierrez Juarez</a><p>Teaching portfolio</p></div>
+      <div class="header-identity">
+        <div class="site-identity"><a class="brand" href="index.html">Fabricio Gutierrez Juarez</a><p>Teaching portfolio</p></div>
+        <label class="theme-control" hidden>
+          Theme
+          <select data-theme-select>
+            <option value="system">System</option>
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
+          </select>
+        </label>
+      </div>
       <nav aria-label="Main navigation">
         <a href="index.html" aria-current="page">About</a>
         <a href="philosophy.html">Teaching philosophy</a>
@@ -30,7 +41,21 @@
       <img class="portrait" src="assets/fabricio.webp" alt="Portrait of Fabricio Gutierrez Juarez" width="697" height="940">
       <div class="profile-copy">
         <p>I graduated in software engineering from Universidad Tecnológica del Perú in Lima. At a university hackathon, I led a team that made it to the final with a web app to help new students get started on campus.</p>
-        <p>At the University of Alabama, I’ve worked on projects involving knowledge graphs and AI. My work at the Sensor-Accelerated Intelligent Learning (SAIL) Lab included building interfaces and back ends for AI applications. I’ve also used Python in research on heart attack prediction. What interests me most is figuring out how to turn that work into software people can use to make decisions.</p>
+        <p>At the University of Alabama, I’ve worked on knowledge graphs and AI applications. I’m interested in how people use software to make decisions.</p>
+      </div>
+    </section>
+
+    <section id="research" class="home-section" aria-labelledby="research-heading">
+      <h2 id="research-heading">Research interests</h2>
+      <div class="research-topics">
+        <div>
+          <h3>Knowledge graphs</h3>
+          <p>I’m interested in how we can use relationships between pieces of information to help people find connections they might otherwise miss.</p>
+        </div>
+        <div>
+          <h3>Usable AI systems</h3>
+          <p>At the Sensor-Accelerated Intelligent Learning (SAIL) Lab, I worked on interfaces and back ends for AI applications. I’ve also used Python in research on heart attack prediction. I want to understand what people need to see before they can act on a model’s output.</p>
+        </div>
       </div>
     </section>
 
@@ -47,11 +72,16 @@
       </ul>
     </section>
 
-    <section id="philosophy" class="home-section" aria-labelledby="philosophy-heading">
-      <h2 id="philosophy-heading">Teaching philosophy</h2>
-      <p>I want students to get excited about what they’re learning and see where they could use it. I’m interested in how people learn, and I want each class to teach me something about how to reach them.</p>
-      <p><a href="philosophy.html">Read my teaching philosophy</a></p>
-      <p><a href="demonstration.html">Watch my teaching demonstration</a></p>
+    <section id="philosophy" class="home-section home-teaching" aria-labelledby="philosophy-heading">
+      <div>
+        <h2 id="philosophy-heading">Teaching philosophy</h2>
+        <p>I want students to get excited about what they’re learning and see where they could use it. I’m interested in how people learn, and I want each class to teach me something about how to reach them.</p>
+        <p><a href="philosophy.html">Read my teaching philosophy</a></p>
+      </div>
+      <a class="demo-preview" href="demonstration.html">
+        <img src="assets/teaching-demonstration-poster.webp" alt="" width="1120" height="726" loading="lazy">
+        <span>Watch my teaching demonstration</span>
+      </a>
     </section>
   </main>
 

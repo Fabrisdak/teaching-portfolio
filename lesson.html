@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="A 75-minute active-learning lesson on data leakage in a bike-demand forecast from Fabricio Gutierrez Juarez's teaching portfolio.">
   <title>Data Leakage in Bike-Demand Forecasting | Sample Lesson</title>
+  <script src="theme.js"></script>
   <link rel="stylesheet" href="styles.css">
   <script src="portfolio.js" defer></script>
 </head>
@@ -12,7 +13,17 @@
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="wrap header-inner">
-      <div class="site-identity"><a class="brand" href="index.html">Fabricio Gutierrez Juarez</a><p>Teaching portfolio</p></div>
+      <div class="header-identity">
+        <div class="site-identity"><a class="brand" href="index.html">Fabricio Gutierrez Juarez</a><p>Teaching portfolio</p></div>
+        <label class="theme-control" hidden>
+          Theme
+          <select data-theme-select>
+            <option value="system">System</option>
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
+          </select>
+        </label>
+      </div>
       <nav aria-label="Main navigation">
         <a href="index.html">About</a>
         <a href="philosophy.html">Teaching philosophy</a>
@@ -109,7 +120,15 @@
 
         <section id="activity">
           <h2>Classroom exercise</h2>
-          <p>It’s 8 a.m. and you have to predict how many bikes will be rented between 8 and 9. You already have the rental count from 7 to 8. Use that same setup for each hour in the lab. The script works with eight weeks of simulated data based on the fields in the UCI Bike Sharing dataset.</p>
+          <p>It’s 8 a.m. and you have to predict how many bikes will be rented in the next hour. The lab uses eight weeks of simulated data based on the UCI Bike Sharing dataset.</p>
+          <figure class="forecast-timeline">
+            <figcaption>Forecast timeline</figcaption>
+            <ol role="list">
+              <li><strong>7–8 a.m.</strong> You have this hour’s count.</li>
+              <li class="forecast-time"><strong>8 a.m.</strong> Make the forecast.</li>
+              <li><strong>8–9 a.m.</strong> The count arrives later.</li>
+            </ol>
+          </figure>
           <div class="table-wrap">
             <table>
               <thead><tr><th scope="col">Field</th><th scope="col">What it records</th></tr></thead>
